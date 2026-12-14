@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTU ESP111 — Unit 1 &amp; Unit 4: Management &amp; Managing Across Culture | Exam Prep</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-semibold border border-red-200 mb-2">
+            <span>FTU Business Studies · ESP111</span>
+            <span>•</span>
+            <span>Unit 1 &amp; Unit 4</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Management &amp; Cross-Cultural Prep
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Active-recall flashcards, no-word-bank gap-fills &amp; 4–6 sentence short answers for Unit 1 (Management) &amp; Unit 4 (Managing Across Culture).
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
+          <div class="text-center">
+            <div id="stat-mastered" class="text-lg font-bold text-emerald-600">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Mastered</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-total" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Terms</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-quiz-score" class="text-lg font-bold text-indigo-600">0%</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Gap-Fill</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit Switcher -->
+      <div class="mt-4 flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider px-2">Unit:</span>
+        <button type="button" data-unit="all" class="unit-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-indigo-600 text-white">
+          All (Unit 1 &amp; 4)
+        </button>
+        <button type="button" data-unit="u1" class="unit-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Unit 1: Management
+        </button>
+        <button type="button" data-unit="u4" class="unit-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Unit 4: Managing Across Culture
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
+        <button type="button" data-tab="flashcards" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">
+          Flashcards
+        </button>
+        <button type="button" data-tab="gapfills" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Gap-Fills (No Word Bank)
+        </button>
+        <button type="button" data-tab="shortanswer" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Short-Answer Questions
+        </button>
+        <button type="button" data-tab="glossary" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Key Terms List
+        </button>
+      </nav>
+    </header>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="fc-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Topic</label>
+          <select id="fc-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Topics</option>
+          </select>
+          <button type="button" id="fc-unmastered-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Unmastered Only: Off
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="fc-direction-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+            Front: Definition → Back: Term
+          </button>
+          <button type="button" id="fc-shuffle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-medium text-slate-500 px-1">
+        <span id="fc-counter">Card 1 of 1</span>
+        <span>Click card or press <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded">Space</kbd> to flip</span>
+      </div>
+
+      <div class="perspective-1000">
+        <div id="fc-card" tabindex="0" role="button" aria-label="Flip flashcard" class="preserve-3d relative w-full min-h-[280px] sm:min-h-[310px] cursor-pointer focus:outline-none">
+          <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span id="fc-front-unit" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">Unit</span>
+                <span id="fc-front-topic" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Topic</span>
+              </div>
+              <span id="fc-front-status" class="px-2.5 py-1 rounded-md text-xs font-semibold"></span>
+            </div>
+            <div class="my-auto py-4 text-center">
+              <div id="fc-front-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Definition / Clue</div>
+              <p id="fc-front-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed"></p>
+            </div>
+            <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+          </div>
+
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-back-topic" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-semibold">Topic</span>
+              <span class="text-xs text-slate-400">Answer</span>
+            </div>
+            <div class="my-auto py-3 text-center space-y-3">
+              <div id="fc-back-main" class="text-2xl sm:text-3xl font-bold text-amber-300 tracking-tight"></div>
+              <p id="fc-back-sub" class="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto"></p>
+              <div id="fc-back-example" class="text-xs text-slate-400 italic max-w-xl mx-auto"></div>
+            </div>
+            <div class="text-center text-xs text-slate-400">Vietnamese: <span id="fc-back-vi" class="text-slate-200 font-medium"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fc-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+        <p class="text-base font-semibold text-slate-800">All cards in this selection are marked Mastered!</p>
+        <p class="text-sm text-slate-500 mt-1">Turn off "Unmastered Only" or switch to another topic/unit to keep practicing.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-prev-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            ← Prev
+          </button>
+          <button type="button" id="fc-next-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            Next →
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-mark-review" class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-800 hover:bg-amber-100 transition-colors">
+            Need Review
+          </button>
+          <button type="button" id="fc-mark-mastered" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
+            Got It ✓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAP-FILLS VIEW -->
+    <section id="view-gapfills" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="gf-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Set</label>
+          <select id="gf-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions</option>
+            <option value="exam15">Exam Simulation (15 Random)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Correct: <span id="gf-correct-count">0</span></span>
+          <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">Wrong: <span id="gf-wrong-count">0</span></span>
+          <button type="button" id="gf-reset-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <div class="flex items-center gap-1.5">
+            <span id="gf-unit-badge" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold">Unit</span>
+            <span id="gf-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+          </div>
+          <span id="gf-progress">Question 1 of 1</span>
+        </div>
+
+        <p id="gf-sentence" class="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed"></p>
+
+        <div id="gf-hint-box" class="hidden text-sm font-mono bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-3.5 py-2"></div>
+
+        <form id="gf-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="gf-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type the exact key term (no word bank)..."
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button type="submit" id="gf-submit-btn" class="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Check
+          </button>
+          <button type="button" id="gf-hint-btn" class="px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Hint
+          </button>
+        </form>
+
+        <div id="gf-feedback" class="hidden rounded-xl p-4 text-sm space-y-1"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" id="gf-prev-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+            ← Previous
+          </button>
+          <button type="button" id="gf-next-btn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-summary" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Set Completed!</h2>
+        <p id="gf-summary-text" class="text-sm text-slate-600"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" id="gf-retry-wrong-btn" class="hidden px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition-colors">
+            Retry Wrong Answers
+          </button>
+          <button type="button" id="gf-restart-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Practice Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORT-ANSWER VIEW -->
+    <section id="view-shortanswer" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="sa-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter</label>
+          <select id="sa-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions</option>
+            <option value="stopcheck">Stop &amp; Check / Knowledge Check Only</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">Practiced: <span id="sa-practiced-count">0</span> / <span id="sa-total-count">0</span></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+          <div class="flex items-center gap-2">
+            <span id="sa-unit-badge" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold">Unit</span>
+            <span id="sa-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+            <span id="sa-source-badge" class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200">Stop &amp; Check</span>
+          </div>
+          <span id="sa-progress" class="text-slate-500">Question 1 of 1</span>
+        </div>
+
+        <div>
+          <h2 id="sa-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+          <p class="text-xs text-slate-500 mt-1.5">FTU Exam Target: Write <strong>4–6 clear sentences</strong> using accurate Unit 1 &amp; Unit 4 key terms.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+            <label for="sa-textarea">Your Answer</label>
+            <span id="sa-length-counter">0 sentences • 0 words</span>
+          </div>
+          <textarea
+            id="sa-textarea"
+            rows="6"
+            placeholder="Write your 4–6 sentence answer here before checking feedback and the model answer..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="sa-submit-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+              Check &amp; Get Revision Tips
+            </button>
+            <button type="button" id="sa-clear-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+              Clear
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="sa-prev-btn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+              ← Prev
+            </button>
+            <button type="button" id="sa-next-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-feedback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Revision Feedback</h3>
+            <span id="sa-score-badge" class="px-2.5 py-1 rounded-md text-xs font-bold"></span>
+          </div>
+          <p id="sa-length-feedback" class="text-sm text-slate-700"></p>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Key Concepts Coverage</div>
+            <div id="sa-concepts-list" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="sa-revision-tip" class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3"></div>
+          <div class="pt-1">
+            <button type="button" id="sa-show-model-btn" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+              Show Model Answer (4–6 sentences)
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-model-box" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-900 uppercase tracking-wider">Suggested Model Answer</h3>
+            <span id="sa-model-meta" class="text-xs font-semibold text-emerald-700"></span>
+          </div>
+          <p id="sa-model-text" class="text-sm sm:text-base text-emerald-950 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY VIEW -->
+    <section id="view-glossary" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <input
+          id="gl-search"
+          type="search"
+          placeholder="Search key terms or definitions..."
+          class="flex-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <select id="gl-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Topics</option>
+        </select>
+      </div>
+      <div id="gl-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <script>
+    const TERMS = [
+      // ==================== UNIT 1: MANAGEMENT ====================
+      // Basics & Hierarchy
+      { id: 'u1-management', unit: 'u1', topic: 'U1: Management Basics', term: 'management', def: 'The process of accomplishing organisational goals through planning, organising, leading, and controlling people and other resources (financial, material, informational).', example: 'Managers get things done by working with and delegating to others.', vi: 'Quản trị' },
+      { id: 'u1-efficiency', unit: 'u1', topic: 'U1: Management Basics', term: 'efficiency', def: 'Doing things right: executing tasks with minimal waste of time, money, and resources.', example: 'A manager ensuring a factory production line stays within budget.', vi: 'Hiệu suất (làm đúng cách)' },
+      { id: 'u1-effectiveness', unit: 'u1', topic: 'U1: Management Basics', term: 'effectiveness', def: 'Doing the right things: choosing the right strategic goals and achieving them.', example: 'A leader deciding whether the company should build a new product at all.', vi: 'Hiệu quả (làm đúng việc)' },
+      { id: 'u1-director', unit: 'u1', topic: 'U1: Management Basics', term: 'director', def: 'A senior leader who oversees multiple departments, sets strategic direction, and reports to the CEO or Board.', example: 'Director of Operations or Finance Director.', vi: 'Giám đốc (cấp chiến lược)' },
+      { id: 'u1-delegate', unit: 'u1', topic: 'U1: Management Basics', term: 'delegation', def: 'Assigning authority and responsibility for specific tasks to subordinates rather than doing everything oneself.', example: 'A store manager assigning staff to specific stations and shift schedules.', vi: 'Ủy quyền / Giao việc' },
+
+      // Fayol's 5 Functions
+      { id: 'u1-planning', unit: 'u1', topic: "U1: Fayol's 5 Functions", term: 'planning', def: 'Anticipating trends, setting objectives, forecasting, and determining strategies and timelines to achieve goals.', example: 'Samsung planning to invest $300 billion in semiconductors by 2030.', vi: 'Hoạch định / Lập kế hoạch' },
+      { id: 'u1-organising', unit: 'u1', topic: "U1: Fayol's 5 Functions", term: 'organising', def: 'Arranging tasks, people, departments, and resources with clear job descriptions to accomplish objectives.', example: 'Creating Marketing, Operations, and Finance departments with clear reporting lines.', vi: 'Tổ chức' },
+      { id: 'u1-commanding', unit: 'u1', topic: "U1: Fayol's 5 Functions", term: 'commanding', def: 'Guiding, directing, communicating with, and motivating employees to achieve business objectives (also called leading).', example: 'A CEO briefing regional managers and motivating teams.', vi: 'Chỉ huy / Lãnh đạo' },
+      { id: 'u1-coordinating', unit: 'u1', topic: "U1: Fayol's 5 Functions", term: 'coordinating', def: 'Ensuring consistency, information-sharing, and alignment across all departments to avoid wasteful duplication of effort.', example: 'VinGroup integrating R&D, procurement, HR, and marketing via ERP and cross-functional meetings.', vi: 'Phối hợp' },
+      { id: 'u1-controlling', unit: 'u1', topic: "U1: Fayol's 5 Functions", term: 'controlling', def: 'Monitoring, measuring performance against standards/KPIs, and taking corrective action when deviations occur.', example: 'Quality inspectors rejecting defective garments or a CEO reviewing quarterly reports.', vi: 'Kiểm soát' },
+
+      // Mintzberg's 10 Roles
+      { id: 'u1-figurehead', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'figurehead', def: 'Interpersonal role: performing ceremonial and symbolic duties such as signing documents and greeting VIPs.', example: 'A CEO attending a national trade expo.', vi: 'Vai trò đại diện (hình tượng)' },
+      { id: 'u1-leader-role', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'leader role', def: 'Interpersonal role: motivating, training, counselling, and directing subordinates to achieve goals.', example: 'A manager running weekly team briefings.', vi: 'Vai trò người lãnh đạo' },
+      { id: 'u1-liaison', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'liaison', def: 'Interpersonal role: building networks of contacts inside and outside the organisation.', example: 'Building supplier relationships at networking dinners.', vi: 'Vai trò liên kết' },
+      { id: 'u1-monitor', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'monitor', def: 'Informational role: scanning the environment, reading industry reports, and tracking market/competitor news.', example: 'A startup CEO reading industry reports daily.', vi: 'Vai trò người giám sát (thu thập thông tin)' },
+      { id: 'u1-disseminator', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'disseminator', def: 'Informational role: passing key internal or external information to subordinates via memos, emails, and briefings.', example: 'Emailing new company policy updates to staff.', vi: 'Vai trò người phổ biến thông tin' },
+      { id: 'u1-spokesperson', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'spokesperson', def: 'Informational role: communicating on behalf of the organisation to outsiders via press releases, speeches, and interviews.', example: 'A CFO speaking to investors on earnings day.', vi: 'Vai trò người phát ngôn' },
+      { id: 'u1-entrepreneur', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'entrepreneur', def: 'Decisional role: initiating and overseeing improvement projects and identifying opportunities for change.', example: 'Launching a digital transformation project.', vi: 'Vai trò doanh nhân (khởi xướng đổi mới)' },
+      { id: 'u1-disturbance-handler', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'disturbance handler', def: 'Decisional role: taking corrective action when unexpected crises or conflicts arise.', example: 'Resolving a major supplier failure overnight.', vi: 'Vai trò người xử lý sự cố' },
+      { id: 'u1-resource-allocator', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'resource allocator', def: 'Decisional role: deciding who gets budget, staff time, technology, and office space.', example: 'Approving department budgets for Q4.', vi: 'Vai trò người phân bổ nguồn lực' },
+      { id: 'u1-negotiator', unit: 'u1', topic: "U1: Mintzberg's 10 Roles", term: 'negotiator', def: 'Decisional role: representing the organisation in formal negotiations with unions, suppliers, or partners.', example: 'Negotiating a new 3-year supplier contract.', vi: 'Vai trò người đàm phán' },
+
+      // Managers vs Leaders & Modern Challenges
+      { id: 'u1-transactional', unit: 'u1', topic: 'U1: Leaders & Challenges', term: 'transactional leadership', def: 'A management-oriented approach emphasising rules, processes, targets, and positional authority to maintain stability.', example: 'Focusing on hitting quarterly KPIs and enforcing standard procedures.', vi: 'Lãnh đạo giao dịch' },
+      { id: 'u1-transformational', unit: 'u1', topic: 'U1: Leaders & Challenges', term: 'transformational leadership', def: 'An inspiring approach that challenges the status quo, articulates a long-term vision, and drives cultural or strategic change.', example: 'Satya Nadella shifting Microsoft from "know-it-all" to "learn-it-all".', vi: 'Lãnh đạo chuyển hóa' },
+      { id: 'u1-autocratic', unit: 'u1', topic: 'U1: Leaders & Challenges', term: 'autocratic leadership', def: 'A top-down leadership style where the manager makes fast decisions without consulting subordinates.', example: 'Issuing strict directives during an urgent crisis.', vi: 'Lãnh đạo chuyên quyền' },
+      { id: 'u1-democratic', unit: 'u1', topic: 'U1: Leaders & Challenges', term: 'democratic leadership', def: 'An inclusive, collaborative leadership style that consults team members in decision-making.', example: 'Seeking team input before choosing a new workflow tool.', vi: 'Lãnh đạo dân chủ' },
+      { id: 'u1-laissez-faire', unit: 'u1', topic: 'U1: Leaders & Challenges', term: 'laissez-faire leadership', def: 'A hands-off leadership style giving self-managed teams high freedom and autonomy.', example: 'Senior R&D researchers managing their own daily schedule.', vi: 'Lãnh đạo tự do' },
+      { id: 'u1-esg', unit: 'u1', topic: 'U1: Leaders & Challenges', term: 'ESG', def: 'Environmental, Social (DEI), and Governance standards that modern managers must meet beyond financial profit.', example: 'Net-zero carbon targets, diversity initiatives, and ethical governance.', vi: 'Môi trường, Xã hội và Quản trị (ESG)' },
+      { id: 'u1-agile-management', unit: 'u1', topic: 'U1: Leaders & Challenges', term: 'agile management', def: 'Adapting strategy and workflows rapidly in real time to handle fast technological disruption and uncertainty.', example: 'Adjusting product plans quickly in response to AI disruption.', vi: 'Quản trị linh hoạt (Agile)' },
+
+      // ==================== UNIT 4: MANAGING ACROSS CULTURE ====================
+      // Culture Basics & Conflict Management
+      { id: 'u4-culture', unit: 'u4', topic: 'U4: Culture Basics', term: 'culture', def: 'The shared beliefs, values, attitudes, and practices of a group that shape how its members conduct business.', example: 'Visible surface culture vs. deep beliefs beneath the Cultural Iceberg.', vi: 'Văn hóa' },
+      { id: 'u4-belief', unit: 'u4', topic: 'U4: Culture Basics', term: 'belief', def: 'Deeply ingrained assumptions or convictions held to be true, often without proof, that sit deepest in culture.', example: 'Believing that "long-term relationships are the foundation of good business".', vi: 'Niềm tin' },
+      { id: 'u4-value', unit: 'u4', topic: 'U4: Culture Basics', term: 'value', def: 'A core principle growing from beliefs that defines what is right, important, and desirable (a moral compass).', example: 'Scandinavian companies valuing equality and transparency.', vi: 'Giá trị' },
+      { id: 'u4-attitude', unit: 'u4', topic: 'U4: Culture Basics', term: 'attitude', def: 'A tendency to respond positively or negatively to people, ideas, or situations, shaped by beliefs and values.', example: 'An American "can-do" attitude toward change and entrepreneurship.', vi: 'Thái độ' },
+      { id: 'u4-practice', unit: 'u4', topic: 'U4: Culture Basics', term: 'practice', def: 'The visible, observable customs and behaviours that sit on the surface of culture.', example: 'Long relationship-building meals in Vietnam or strict punctuality in Germany.', vi: 'Thông lệ / Tập quán' },
+      { id: 'u4-cq', unit: 'u4', topic: 'U4: Culture Basics', term: 'cultural intelligence', def: 'Also called CQ; the ability to relate, read cultural cues, and adapt effectively across different cultures.', example: 'Checking local communication norms before giving feedback to an overseas partner.', vi: 'Trí tuệ văn hóa (CQ)' },
+      { id: 'u4-lose-face', unit: 'u4', topic: 'U4: Culture Basics', term: 'lose face', def: 'To be humiliated, embarrassed, or disrespected in public—a major risk when giving blunt criticism in East Asia.', example: 'Criticising a Vietnamese or Japanese teammate openly in front of the group.', vi: 'Mất mặt' },
+      { id: 'u4-glocalization', unit: 'u4', topic: 'U4: Culture Basics', term: 'glocalization', def: 'Combining global strategy and scale with local cultural adaptation.', example: 'Adapting a global brand’s management or marketing style to local norms.', vi: 'Toàn cầu hóa kết hợp địa phương hóa' },
+
+      // Hofstede & Trompenaars
+      { id: 'u4-power-distance', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'power distance', def: 'Hofstede dimension (PDI): the extent to which less powerful members accept and expect unequal power distribution.', example: 'Vietnam scores high (70), meaning clear hierarchy; Sweden scores low, with flat teams.', vi: 'Khoảng cách quyền lực' },
+      { id: 'u4-individualism', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'individualism', def: 'Valuing personal freedom, self-reliance, and individual achievement over group ties (tasks prevail over relationships).', example: 'Rewarding individual performance and giving autonomy.', vi: 'Chủ nghĩa cá nhân' },
+      { id: 'u4-collectivism', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'collectivism', def: 'Valuing group loyalty, harmony, and interdependence over the individual (also called communitarianism by Trompenaars).', example: 'Vietnam (IDV 20): praising group performance and avoiding favouritism.', vi: 'Chủ nghĩa tập thể' },
+      { id: 'u4-uncertainty-avoidance', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'uncertainty avoidance', def: 'Hofstede dimension (UAI): a culture’s discomfort with ambiguity and risk, driving a need for rules and structure.', example: 'High-UAI cultures like Germany/Japan rely on detailed procedures; low-UAI cultures innovate faster.', vi: 'Né tránh sự bất định' },
+      { id: 'u4-masculinity', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'masculinity vs femininity', def: 'Hofstede dimension (MAS): preference for competition, achievement, and material success ("live to work") vs. quality of life and cooperation ("work to live").', example: 'Target-and-bonus motivation vs. work-life balance and consensus.', vi: 'Nam tính / Nữ tính' },
+      { id: 'u4-lto', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'long-term orientation', def: 'Hofstede dimension (LTO): pragmatic focus on future rewards, persistence, and saving rather than short-term tradition.', example: 'Vietnam scores 57, building relationships for the long run.', vi: 'Định hướng dài hạn' },
+      { id: 'u4-indulgence', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'indulgence vs restraint', def: 'Hofstede dimension (IVR): how freely a society allows gratification of desires and enjoying life vs. suppressing them via strict norms.', example: 'USA/Australia (indulgent) vs. many Asian countries (restraint).', vi: 'Tự hưởng thụ / Kiềm chế' },
+      { id: 'u4-universalism', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'universalism', def: 'Trompenaars dimension: the belief that the same laws, rules, and objective standards should apply equally to everyone.', example: 'Rules come before personal relationships.', vi: 'Chủ nghĩa phổ quát' },
+      { id: 'u4-particularism', unit: 'u4', topic: 'U4: Hofstede & Trompenaars', term: 'particularism', def: 'Trompenaars dimension: the belief that each circumstance and personal relationship dictates how rules should be adapted.', example: 'Showing flexibility in decisions based on who is involved.', vi: 'Chủ nghĩa đặc thù' },
+
+      // Lewis Model, Hall & Culture Collocations
+      { id: 'u4-linear-active', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'linear-active', def: 'Lewis Model type: task-oriented, highly organised planners who do one thing at a time, follow a linear agenda, and rarely interrupt.', example: 'Germany, Switzerland, USA.', vi: 'Chuộng trình tự' },
+      { id: 'u4-multi-active', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'multi-active', def: 'Lewis Model type: people-oriented, emotional, loquacious professionals who juggle many tasks at once and interrupt freely.', example: 'Italy, Latin America, Spain.', vi: 'Đa nhiệm, giàu cảm xúc' },
+      { id: 'u4-reactive', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'reactive', def: 'Lewis Model type: courteous, accommodating good listeners who listen first and avoid direct confrontation.', example: 'Vietnam, Japan, China.', vi: 'Lắng nghe trước' },
+      { id: 'u4-high-context', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'high-context', def: 'Hall’s model: communication relying heavily on implicit meaning, shared history, tone, and non-verbal cues rather than explicit words.', example: 'Vietnam, Japan, Arab countries—silence signals thoughtful reflection.', vi: 'Giao tiếp bối cảnh cao' },
+      { id: 'u4-low-context', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'low-context', def: 'Hall’s model: communication where meaning is carried directly by explicit, precise spoken or written words.', example: 'USA, Germany—relying on detailed written contracts.', vi: 'Giao tiếp bối cảnh thấp' },
+      { id: 'u4-macho-culture', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'macho culture', def: 'A workplace culture dominated by men and traditionally masculine interests.', example: '"The men really dominate here—all they talk about is football."', vi: 'Văn hóa trọng nam' },
+      { id: 'u4-long-hours-culture', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'long-hours culture', def: 'A workplace norm expecting employees to stay late and work overtime to prove commitment.', example: '"If you go home at 5:30, you can’t be doing your job properly."', vi: 'Văn hóa làm việc nhiều giờ' },
+      { id: 'u4-learning-culture', unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', term: 'learning culture', def: 'An organisation that encourages staff to take courses and continuously update specialist knowledge.', example: 'Supporting employees with training budgets and study time.', vi: 'Văn hóa học hỏi' }
+    ];
+
+    const GAP_FILLS = [
+      // Unit 1: Management
+      { unit: 'u1', topic: 'U1: Management Basics', sentence: '__________ is the process of accomplishing organisational goals through planning, organising, leading, and controlling people and other resources.', answers: ['management'] },
+      { unit: 'u1', topic: 'U1: Management Basics', sentence: 'According to Peter Drucker, management is about doing things right (__________), while leadership is about doing the right things (effectiveness).', answers: ['efficiency'] },
+      { unit: 'u1', topic: 'U1: Management Basics', sentence: 'Managers get things done not by doing all jobs themselves, but by working with and __________ authority to others.', answers: ['delegating'] },
+      { unit: 'u1', topic: "U1: Fayol's 5 Functions", sentence: '__________ involves anticipating trends, setting objectives, forecasting, and developing strategies and timelines.', answers: ['planning'] },
+      { unit: 'u1', topic: "U1: Fayol's 5 Functions", sentence: 'Arranging tasks, creating departments, allocating resources, and setting job descriptions belong to Fayol’s __________ function.', answers: ['organising', 'organizing'] },
+      { unit: 'u1', topic: "U1: Fayol's 5 Functions", sentence: 'Fayol’s __________ function ensures consistency and alignment across departments so divisions avoid wasteful duplication of effort.', answers: ['coordinating'] },
+      { unit: 'u1', topic: "U1: Fayol's 5 Functions", sentence: 'Setting standards, measuring actual performance against KPIs, and taking corrective action make up the __________ cycle.', answers: ['controlling'] },
+      { unit: 'u1', topic: "U1: Mintzberg's 10 Roles", sentence: 'In Mintzberg’s interpersonal roles, a CEO signing official documents or greeting VIP visitors acts as a __________.', answers: ['figurehead'] },
+      { unit: 'u1', topic: "U1: Mintzberg's 10 Roles", sentence: 'Building networks of contacts inside and outside the organisation is Mintzberg’s __________ role.', answers: ['liaison'] },
+      { unit: 'u1', topic: "U1: Mintzberg's 10 Roles", sentence: 'Scanning industry reports and competitor news to stay informed is Mintzberg’s __________ role.', answers: ['monitor'] },
+      { unit: 'u1', topic: "U1: Mintzberg's 10 Roles", sentence: 'Passing key policy updates and memos to subordinates inside the company is the __________ role.', answers: ['disseminator'] },
+      { unit: 'u1', topic: "U1: Mintzberg's 10 Roles", sentence: 'Communicating on behalf of the organisation to investors or the press is the __________ role.', answers: ['spokesperson'] },
+      { unit: 'u1', topic: "U1: Mintzberg's 10 Roles", sentence: 'Taking corrective action when an unexpected crisis—such as a major supplier failure—arises is the __________ role.', answers: ['disturbance handler'] },
+      { unit: 'u1', topic: "U1: Mintzberg's 10 Roles", sentence: 'Deciding who gets department budgets, staff time, and technology is Mintzberg’s __________ role.', answers: ['resource allocator'] },
+      { unit: 'u1', topic: 'U1: Leaders & Challenges', sentence: 'Unlike transactional managers who maintain stability, __________ leaders inspire followers and drive cultural or strategic change.', answers: ['transformational'] },
+      { unit: 'u1', topic: 'U1: Leaders & Challenges', sentence: 'A __________ leadership style gives self-managed teams high freedom and minimal interference.', answers: ['laissez-faire', 'laissez faire'] },
+      { unit: 'u1', topic: 'U1: Leaders & Challenges', sentence: 'Modern managers must balance profit with __________ goals—Environmental targets, Social DEI initiatives, and Governance.', answers: ['esg'] },
+
+      // Unit 4: Managing Across Culture
+      { unit: 'u4', topic: 'U4: Culture Basics', sentence: 'Deeply ingrained assumptions or convictions held to be true without proof are called __________.', answers: ['beliefs', 'belief'] },
+      { unit: 'u4', topic: 'U4: Culture Basics', sentence: 'Visible, observable customs and behaviours—such as arriving strictly on time—are cultural __________.', answers: ['practices', 'practice'] },
+      { unit: 'u4', topic: 'U4: Culture Basics', sentence: 'The ability to relate, read cultural cues, and adapt effectively across different cultures is known as __________ (CQ).', answers: ['cultural intelligence'] },
+      { unit: 'u4', topic: 'U4: Culture Basics', sentence: 'Giving blunt public criticism to a Vietnamese or Japanese colleague can cause them to __________.', answers: ['lose face'] },
+      { unit: 'u4', topic: 'U4: Culture Basics', sentence: 'Combining a global strategy with adaptation to local cultural conditions is called __________.', answers: ['glocalization', 'glocalisation'] },
+      { unit: 'u4', topic: 'U4: Hofstede & Trompenaars', sentence: 'Hofstede’s __________ measures how far less powerful members accept unequal distribution of power.', answers: ['power distance', 'power distance index', 'pdi'] },
+      { unit: 'u4', topic: 'U4: Hofstede & Trompenaars', sentence: 'In a __________ society, group loyalty and interdependence come before individual achievement.', answers: ['collectivist', 'communitarian'] },
+      { unit: 'u4', topic: 'U4: Hofstede & Trompenaars', sentence: 'Cultures with high __________ have an emotional need for written rules, standardisation, and clear instructions.', answers: ['uncertainty avoidance', 'uai'] },
+      { unit: 'u4', topic: 'U4: Hofstede & Trompenaars', sentence: 'In Hofstede’s model, __________ cultures value work-life balance, modesty, and cooperation ("work to live").', answers: ['feminine', 'low masculinity'] },
+      { unit: 'u4', topic: 'U4: Hofstede & Trompenaars', sentence: 'In Trompenaars’ framework, __________ means applying the same rules fairly to everyone, putting rules before relationships.', answers: ['universalism'] },
+      { unit: 'u4', topic: 'U4: Hofstede & Trompenaars', sentence: 'In Trompenaars’ framework, __________ means adapting decisions to each specific circumstance and relationship.', answers: ['particularism'] },
+      { unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', sentence: 'In the Lewis Model, __________ professionals (e.g., Germany) are task-oriented, do one thing at a time, and follow a strict agenda.', answers: ['linear-active', 'linear active'] },
+      { unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', sentence: 'In the Lewis Model, __________ professionals (e.g., Italy, Latin America) are emotional, juggle many tasks at once, and interrupt freely.', answers: ['multi-active', 'multi active'] },
+      { unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', sentence: 'Vietnam, Japan, and China sit near the __________ corner of the Lewis triangle because communicators listen first and avoid confrontation.', answers: ['reactive'] },
+      { unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', sentence: 'In a __________ culture (Hall), meaning is embedded in shared history, tone, and non-verbal cues rather than explicit words.', answers: ['high-context', 'high context'] },
+      { unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', sentence: 'In a __________ culture like Germany or the US, communication is explicit and detailed written contracts are essential.', answers: ['low-context', 'low context'] },
+      { unit: 'u4', topic: 'U4: Lewis, Hall & Collocations', sentence: 'A company where employees feel pressured not to leave at 5:30 has a __________.', answers: ['long-hours culture', 'long hours culture'] }
+    ];
+
+    const SHORT_ANSWERS = [
+      // ==================== UNIT 1 SHORT ANSWERS ====================
+      {
+        id: 'u1-sa-1',
+        unit: 'u1',
+        topic: 'U1: Management Functions',
+        source: 'Stop & Check • Q1',
+        isStopCheck: true,
+        question: 'What is management in the context of business, and why is it necessary?',
+        concepts: [
+          { label: 'Planning, organising, leading, controlling', keywords: ['planning', 'organising', 'organizing', 'leading', 'controlling'] },
+          { label: 'Resources (human, financial, physical, info)', keywords: ['resource', 'people', 'financial', 'material', 'informational'] },
+          { label: 'Direction, coordination & measurement', keywords: ['direction', 'coordination', 'measur', 'objective', 'goal'] },
+          { label: 'Prevents waste & failure', keywords: ['waste', 'fail', 'efficiency'] }
+        ],
+        model: 'Management is the process of accomplishing organisational goals through planning, organising, leading, and controlling people along with financial, physical, and informational resources. Managers achieve results not by doing every task themselves, but by working through and delegating to others. Management is essential because without it, an organisation would have no clear strategic direction and no coordination across departments. Resources would be wasted, employees would lack guidance, and there would be no way to measure whether targets are being met. As Peter Drucker noted, management is the specific organ that enables any business, hospital, or school to function effectively.'
+      },
+      {
+        id: 'u1-sa-2',
+        unit: 'u1',
+        topic: 'U1: Management Functions',
+        source: 'Stop & Check • Q2',
+        isStopCheck: true,
+        question: 'A store manager creates shift schedules and assigns staff to stations. Which Fayol function is this?',
+        concepts: [
+          { label: 'Primarily Organising', keywords: ['organising', 'organizing'] },
+          { label: 'Allocating human resources & defining roles', keywords: ['allocat', 'role', 'assign', 'station', 'task'] },
+          { label: 'Minor element of Planning (forecasting demand)', keywords: ['planning', 'schedule', 'demand', 'ahead'] }
+        ],
+        model: 'This action is primarily an example of Fayol’s Organising function. Organising involves arranging tasks, people, and resources so that organisational objectives are achieved efficiently. By creating shift schedules and assigning staff to specific stations, the store manager is allocating human resources, defining clear roles, and ensuring the right people are in the right place at the right time. There is also a minor element of Planning involved, because building a schedule requires forecasting customer demand and staffing needs in advance. Clear role assignment reduces confusion and improves coordination during busy store hours.'
+      },
+      {
+        id: 'u1-sa-3',
+        unit: 'u1',
+        topic: 'U1: Management Functions',
+        source: 'Stop & Check • Q3',
+        isStopCheck: true,
+        question: 'Why is "Controlling" essential for "Planning" to succeed?',
+        concepts: [
+          { label: 'Feedback loop closing the cycle', keywords: ['feedback', 'loop', 'cycle'] },
+          { label: 'Planning sets targets; Controlling measures results', keywords: ['target', 'standard', 'measur', 'compar'] },
+          { label: 'Detects deviations & takes corrective action', keywords: ['deviation', 'corrective', 'early', 'problem'] }
+        ],
+        model: 'Controlling is essential because it acts as a feedback loop that closes the management cycle. Planning sets the goals, targets, and performance standards, but a plan without control is simply a wish. Controlling involves monitoring actual performance, comparing those results against the planned targets, and taking corrective action when gaps appear. For example, if a company plans to raise quarterly sales by 20% but never tracks weekly figures, it cannot respond to underperformance until it is too late. Controlling therefore ensures deviations are spotted early and corrected before they become major failures.'
+      },
+      {
+        id: 'u1-sa-4',
+        unit: 'u1',
+        topic: 'U1: Management Functions',
+        source: 'Stop & Check • Q4',
+        isStopCheck: true,
+        question: 'A food company’s two divisions independently develop the same new product, wasting VND 500 million. Which Fayol function failed, and how could it have been prevented?',
+        concepts: [
+          { label: 'Coordinating failed (duplication of effort)', keywords: ['coordinating', 'coordination', 'duplication'] },
+          { label: 'Divisions worked in isolation', keywords: ['isolation', 'information', 'aware'] },
+          { label: 'Prevention: ERP / register / cross-divisional meetings', keywords: ['erp', 'sap', 'register', 'meeting', 'cross'] }
+        ],
+        model: 'The Fayol function that failed is Coordinating, which is designed to align departments and prevent wasteful duplication of effort. Because the two divisions worked in isolation without sharing information, both committed R&D money to the exact same product. Management could have prevented this waste by maintaining a centralised product development register where all divisions log new ideas before spending begins. Regular cross-divisional meetings between R&D heads and an integrated ERP system (such as SAP) would also provide real-time visibility across the company. Ultimately, strong coordination turns separate divisions into one unified team.'
+      },
+      {
+        id: 'u1-sa-5',
+        unit: 'u1',
+        topic: 'U1: Mintzberg & Roles',
+        source: 'Knowledge Check • Q1',
+        isStopCheck: true,
+        question: 'Peter Drucker said: "Management is about doing things right; leadership is about doing the right things." What does this mean in practice?',
+        concepts: [
+          { label: 'Efficiency vs Effectiveness', keywords: ['efficiency', 'effectiveness'] },
+          { label: 'Management = doing things right (processes, budget)', keywords: ['doing things right', 'process', 'budget', 'deadline', 'execute'] },
+          { label: 'Leadership = doing the right things (vision, strategy)', keywords: ['doing the right things', 'vision', 'strategy', 'direction'] },
+          { label: 'Organisations need both', keywords: ['both', 'combine', 'together'] }
+        ],
+        model: 'Drucker’s quote highlights the crucial distinction between efficiency and effectiveness. Management—doing things right—focuses on executing tasks smoothly, following established processes, controlling budgets, and meeting deadlines. Leadership—doing the right things—is about choosing the right long-term direction and asking whether the company is building the right product in the first place. In practice, an efficient manager running a factory that produces an unwanted product is doing things right but not doing the right thing. Conversely, a visionary leader who cannot execute strategy fails operationally, so successful firms need both.'
+      },
+      {
+        id: 'u1-sa-6',
+        unit: 'u1',
+        topic: 'U1: Mintzberg & Roles',
+        source: 'Knowledge Check • Q2',
+        isStopCheck: true,
+        question: 'A Vietnamese tech startup’s CEO reads industry reports daily, emails policy updates to staff, and gives press interviews. Which THREE Mintzberg roles are being performed?',
+        concepts: [
+          { label: 'Informational category', keywords: ['informational'] },
+          { label: 'Monitor (reading industry reports)', keywords: ['monitor'] },
+          { label: 'Disseminator (emailing policy updates)', keywords: ['disseminator'] },
+          { label: 'Spokesperson (giving press interviews)', keywords: ['spokesperson'] }
+        ],
+        model: 'All three actions belong to Mintzberg’s Informational category of managerial roles. First, by reading industry reports daily, the CEO acts as a Monitor, scanning the external environment for market trends, opportunities, and competitor moves. Second, by emailing policy updates to staff, the CEO performs the Disseminator role, distributing important internal information to team members who need it. Third, by giving press interviews, the CEO acts as a Spokesperson, communicating on behalf of the company to outsiders such as customers, investors, and the media. This shows how one manager fluidly switches across multiple Mintzberg roles in a single day.'
+      },
+      {
+        id: 'u1-sa-7',
+        unit: 'u1',
+        topic: 'U1: Leaders & Challenges',
+        source: 'Knowledge Check • Q3',
+        isStopCheck: true,
+        question: 'Why might not all good managers be good leaders, and vice versa? Use examples from Unit 1.',
+        concepts: [
+          { label: 'Distinct skill sets (execution vs vision)', keywords: ['distinct', 'execution', 'vision', 'process', 'charisma'] },
+          { label: 'Good manager example (Tim Cook / Mary Barra)', keywords: ['tim cook', 'mary barra', 'apple'] },
+          { label: 'Great leader example (Steve Jobs / Nelson Mandela)', keywords: ['steve jobs', 'mandela', 'nooyi'] },
+          { label: 'Blended example (Satya Nadella / Pham Nhat Vuong)', keywords: ['nadella', 'pham nhat vuong', 'both'] }
+        ],
+        model: 'Management and leadership are distinct skill sets that do not automatically coexist in the same person. A good manager excels at operational discipline, process optimisation, and hitting targets, yet may lack the charisma or risk appetite to inspire transformative change—for instance, Tim Cook’s supply-chain mastery at Apple complemented Steve Jobs’s visionary leadership. Conversely, a great leader with a powerful vision may struggle with day-to-day budgeting and deadlines; Nelson Mandela inspired a nation, but relied on capable administrators to run post-apartheid governance. While rare figures like Satya Nadella blend both skills, most organisations need managers and leaders working together.'
+      },
+      {
+        id: 'u1-sa-8',
+        unit: 'u1',
+        topic: 'U1: Leaders & Challenges',
+        source: 'Knowledge Check • Q4',
+        isStopCheck: true,
+        question: 'How does AI (Artificial Intelligence) create NEW challenges for modern managers that Fayol could not have anticipated in 1916?',
+        concepts: [
+          { label: 'Workforce displacement & upskilling', keywords: ['displace', 'automat', 'upskill', 'retrain'] },
+          { label: 'Data-driven decisions & AI bias/ethics', keywords: ['data', 'bias', 'ethic', 'discriminat'] },
+          { label: 'Speed of change (Agile) & Cybersecurity', keywords: ['speed', 'agile', 'cybersecurity', 'privacy'] }
+        ],
+        model: 'Fayol developed his five functions in an industrial era of factories and railways, long before digital technology existed. Today, AI creates several unprecedented challenges for managers. First, automation causes workforce displacement, forcing managers to decide which tasks to automate and how to upskill or retrain affected staff. Second, managers must prevent AI bias and ensure ethical governance when algorithms are used in hiring or lending. Third, AI accelerates industry disruption so rapidly that rigid annual planning cycles are too slow, requiring agile management and strict cybersecurity oversight to protect data privacy.'
+      },
+      {
+        id: 'u1-sa-9',
+        unit: 'u1',
+        topic: 'U1: Leaders & Challenges',
+        source: 'Knowledge Check • Q6',
+        isStopCheck: true,
+        question: 'Satya Nadella changed Microsoft’s culture from "know-it-all" to "learn-it-all". Is this a managerial or leadership action? Justify your answer.',
+        concepts: [
+          { label: 'Primarily a leadership action (transformational)', keywords: ['leadership', 'transformational', 'vision', 'culture', 'mindset'] },
+          { label: 'Challenged status quo & inspired values', keywords: ['status quo', 'inspir', 'value'] },
+          { label: 'Needed management skills to implement (KPIs, reviews, training)', keywords: ['management', 'implement', 'kpi', 'review', 'training'] }
+        ],
+        model: 'Changing Microsoft’s culture from "know-it-all" to "learn-it-all" was primarily a transformational leadership action, though it required strong management skills to implement. It counts as leadership because Nadella challenged the existing status quo and articulated a compelling long-term vision focused on people, empathy, and mindset rather than just issuing a procedural memo. However, turning that vision into reality demanded managerial execution: restructuring performance review systems to reward collaboration, setting new KPIs, and organising training programmes. Nadella’s success illustrates Unit 1’s core insight that the most effective executives blend transformational leadership with disciplined management.'
+      },
+
+      // ==================== UNIT 4 SHORT ANSWERS ====================
+      {
+        id: 'u4-sa-1',
+        unit: 'u4',
+        topic: 'U4: Culture Basics',
+        source: 'Stop & Check • Q1',
+        isStopCheck: true,
+        question: 'What is the difference between a cultural value and a cultural practice in a business setting? Give one example of each.',
+        concepts: [
+          { label: 'Value = invisible core principle', keywords: ['value', 'principle', 'important', 'right', 'invisible'] },
+          { label: 'Practice = visible observable behaviour', keywords: ['practice', 'visible', 'observable', 'custom', 'behaviour', 'behavior'] },
+          { label: 'One example of each', keywords: ['example', 'e.g.', 'punctual', 'equality', 'meal', 'suit'] }
+        ],
+        model: 'In the four-elements-of-culture model, a cultural value is an invisible core principle that defines what a group considers right, important, and desirable, acting as a moral compass. By contrast, a cultural practice is a visible, observable custom or behaviour sitting on the surface of the Cultural Iceberg. Values act as the hidden driver, while practices are the everyday actions those values produce. For example, valuing equality and transparency in Scandinavia is a value, which produces the practice of flat organisational hierarchies and open-door communication. Similarly, Vietnam’s value of relationship warmth ("tình cảm") often produces the practice of sharing tea or a meal before negotiating terms.'
+      },
+      {
+        id: 'u4-sa-2',
+        unit: 'u4',
+        topic: 'U4: Culture Basics',
+        source: 'Short Answer • Q2',
+        isStopCheck: true,
+        question: 'Why can identical behaviour (e.g., silence in a meeting) be interpreted in two completely opposite ways in different cultures? Give one concrete example.',
+        concepts: [
+          { label: 'Meaning is assigned by cultural context', keywords: ['context', 'cultural lens', 'interpret'] },
+          { label: 'Low-context Western view = disagreement/confusion', keywords: ['western', 'low-context', 'disagreement', 'confusion', 'negative'] },
+          { label: 'High-context Eastern/Nordic view = respect/reflection', keywords: ['eastern', 'high-context', 'japanese', 'respect', 'reflection', 'thinking'] }
+        ],
+        model: 'Identical behaviour can be read in opposite ways because meaning is assigned by cultural context rather than by the action itself. What looks like a universal signal is actually filtered through each person’s unwritten norms. For example, in the "20-Second Pause" scenario, a senior Japanese engineer stays silent for 20 seconds after a presentation to reflect respectfully and formulate a careful response. However, an American project manager from a low-context culture interprets that same silence as confusion, dislike, or disagreement, and jumps in after five seconds. Misreading silence therefore causes unnecessary anxiety and interrupts valuable insights.'
+      },
+      {
+        id: 'u4-sa-3',
+        unit: 'u4',
+        topic: 'U4: Hofstede & Trompenaars',
+        source: 'Stop & Check • Q3',
+        isStopCheck: true,
+        question: 'A manager wants to launch a new, flexible, risky project. Would this be easier in a high- or low-UAI culture, and why?',
+        concepts: [
+          { label: 'Easier in Low Uncertainty Avoidance (low-UAI)', keywords: ['low', 'weak', 'uncertainty avoidance', 'uai'] },
+          { label: 'Comfortable with ambiguity & risk-taking', keywords: ['ambiguity', 'risk', 'flexible', 'innovation'] },
+          { label: 'High-UAI needs rules, structure & resists change', keywords: ['high', 'rules', 'structure', 'standardis'] }
+        ],
+        model: 'Launching a new, flexible, risky project would be much easier in a low Uncertainty Avoidance (low-UAI) culture. People in low-UAI societies feel comfortable with ambiguity, dislike rigid rules, and view risk-taking as a natural part of innovation. Consequently, employees adapt quickly when plans change mid-project. By contrast, high-UAI cultures have an emotional need for written rules, formalisation, and clear step-by-step instructions. Team members in a high-UAI environment would likely feel anxious and resist an unstructured, experimental project.'
+      },
+      {
+        id: 'u4-sa-4',
+        unit: 'u4',
+        topic: 'U4: Hofstede & Trompenaars',
+        source: 'Short Answer • Q3',
+        isStopCheck: true,
+        question: 'According to Hofstede, how do Power Distance and Individualism each shape a manager’s relationship with subordinates?',
+        concepts: [
+          { label: 'Power Distance = direction vs consultation / hierarchy', keywords: ['power distance', 'pdi', 'hierarch', 'consult', 'told'] },
+          { label: 'Individualism = contract/task-based ties', keywords: ['individualis', 'contract', 'task', 'resource'] },
+          { label: 'Collectivism = personal, loyalty-based ties', keywords: ['collectivis', 'loyalty', 'group', 'moral'] }
+        ],
+        model: 'In Hofstede’s model, Power Distance (PDI) shapes how much authority subordinates expect a manager to exercise. In high-PDI cultures, hierarchies are steep and employees expect clear top-down instructions, whereas in low-PDI cultures, employees expect to be consulted as equals. Meanwhile, Individualism versus Collectivism (IDV) shapes the nature of the employer–employee bond itself. In individualist cultures, the relationship is task-focused and contract-based, with people treated as individual contributors. In collectivist cultures, the bond is personal and moral, where the group offers protection in exchange for long-term loyalty.'
+      },
+      {
+        id: 'u4-sa-5',
+        unit: 'u4',
+        topic: 'U4: Hofstede & Trompenaars',
+        source: 'Short Answer • Q4',
+        isStopCheck: true,
+        question: 'In Trompenaars’ framework, explain how a "particularist" would make a business decision differently from a "universalist".',
+        concepts: [
+          { label: 'Universalist = same rules for everyone', keywords: ['universalist', 'same rule', 'consistent', 'objective', 'law'] },
+          { label: 'Particularist = adapts to circumstance & relationship', keywords: ['particularist', 'circumstance', 'relationship', 'flexib', 'context'] },
+          { label: 'Workplace strategy implication', keywords: ['decision', 'explain', 'trust'] }
+        ],
+        model: 'In Trompenaars’ framework, a universalist believes that laws, rules, and objective standards must apply equally to everyone, regardless of personal ties. When making a business decision, a universalist follows a consistent, explainable procedure and puts rules before relationships. By contrast, a particularist believes that each unique circumstance and relationship should shape how rules are applied. Rather than enforcing a rigid policy, a particularist makes flexible decisions that protect trust, loyalty, and the specific people involved. Understanding this difference prevents universalists from appearing cold and particularists from appearing unfair.'
+      },
+      {
+        id: 'u4-sa-6',
+        unit: 'u4',
+        topic: 'U4: Lewis & Hall Models',
+        source: 'Short Answer • Q5',
+        isStopCheck: true,
+        question: 'Choose two of the three Lewis Model types (linear-active, multi-active, reactive) and explain how a meeting between them could go wrong if neither side adapts.',
+        concepts: [
+          { label: 'Two Lewis types clearly defined', keywords: ['linear-active', 'multi-active', 'reactive'] },
+          { label: 'Concrete clash in meeting behaviour', keywords: ['agenda', 'interrupt', 'listen', 'emotion', 'silence'] },
+          { label: 'Mutual misjudgement without ill intent', keywords: ['misjudg', 'cold', 'unfocused', 'rude', 'offence'] }
+        ],
+        model: 'Consider a meeting between a linear-active German planner and a multi-active Italian partner. The linear-active professional arrives with a strict, step-by-step agenda, wants to discuss one topic at a time using facts, and expects nobody to interrupt. Meanwhile, the multi-active partner values warm rapport first, jumps enthusiastically between several ideas at once, and interrupts freely to show engagement. If neither adapts, the German partner may view the Italian colleague as disorganised and unprofessional, while the Italian partner may find the German colleague cold and rigid. Both sides walk away frustrated even though neither intended any offence.'
+      },
+      {
+        id: 'u4-sa-7',
+        unit: 'u4',
+        topic: 'U4: Lewis & Hall Models',
+        source: 'Short Answer • Q6',
+        isStopCheck: true,
+        question: 'What is the practical business risk of relying only on email (a low-context channel) to communicate with a partner from a high-context culture?',
+        concepts: [
+          { label: 'Email strips away tone, body language & context', keywords: ['tone', 'non-verbal', 'context', 'cue', 'strip'] },
+          { label: 'High-context relies on relationship & implicit cues', keywords: ['high-context', 'relationship', 'implicit'] },
+          { label: 'Blunt task-only email reads as rude/disrespectful', keywords: ['rude', 'disrespectful', 'blunt', 'lose face', 'misread'] }
+        ],
+        model: 'Email is a low-context medium that strips away facial expressions, vocal tone, and interpersonal warmth. Partners from high-context cultures rely heavily on those non-verbal and relationship cues to interpret the true intent behind a message. Consequently, a short, task-focused email—such as "This part of your report is not good, redo it"—can easily be read as rude, cold, or disrespectful, even when the facts are accurate. Over-relying on email without face-to-face or phone rapport-building can damage trust and cause a high-context partner to disengage.'
+      },
+      {
+        id: 'u4-sa-8',
+        unit: 'u4',
+        topic: 'U4: Vietnam & AI Era',
+        source: 'Short Answer • Q7',
+        isStopCheck: true,
+        question: 'Vietnam is generally classified as high power distance, collectivist, reactive, and high-context. Choose any two of these labels and explain how they reinforce each other in a typical Vietnamese workplace.',
+        concepts: [
+          { label: 'Two Vietnam labels chosen', keywords: ['power distance', 'collectivist', 'reactive', 'high-context'] },
+          { label: 'How they reinforce each other in practice', keywords: ['reinforce', 'harmony', 'hierarchy', 'deference', 'lose face', 'silence'] },
+          { label: 'Concrete Vietnamese workplace example', keywords: ['vietnam', 'senior', 'meeting', 'feedback', 'address'] }
+        ],
+        model: 'In a typical Vietnamese workplace, High Power Distance (70) and Collectivism (IDV 20) strongly reinforce each other. Because loyalty flows both to the group and to senior authority figures, showing deference to older or higher-ranking colleagues—including using respectful forms of address—feels completely natural. At the same time, being Reactive and High-Context also reinforce one another in meetings. Employees listen carefully to senior speakers, avoid interrupting or stating blunt disagreement, and rely on subtle cues to preserve group harmony and prevent anyone from losing face. Together, these traits create a coherent cultural logic that foreign partners must read carefully.'
+      }
+    ];
+
+    // State
+    let activeUnit = 'all';
+    let activeTab = 'flashcards';
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('ftu_u1_4_mastered') || '[]');
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (e) {}
+
+    let fcTopic = 'all';
+    let fcUnmasteredOnly = false;
+    let fcDefFirst = true;
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    let gfPool = [];
+    let gfIndex = 0;
+    let gfCorrect = 0;
+    let gfWrong = 0;
+    let gfWrongItems = [];
+    let gfCheckedCurrent = false;
+
+    let saFilter = 'all';
+    let saPool = [];
+    let saIndex = 0;
+    let saDrafts = {};
+    let saChecked = new Set();
+    try {
+      const savedSa = JSON.parse(localStorage.getItem('ftu_u1_4_sa_checked') || '[]');
+      if (Array.isArray(savedSa)) saChecked = new Set(savedSa);
+    } catch (e) {}
+
+    function getUnitTerms() {
+      return activeUnit === 'all' ? TERMS : TERMS.filter(t => t.unit === activeUnit);
+    }
+
+    function getUnitGapFills() {
+      return activeUnit === 'all' ? GAP_FILLS : GAP_FILLS.filter(q => q.unit === activeUnit);
+    }
+
+    function getUnitShortAnswers() {
+      return activeUnit === 'all' ? SHORT_ANSWERS : SHORT_ANSWERS.filter(q => q.unit === activeUnit);
+    }
+
+    function unitLabel(u) {
+      return u === 'u1' ? 'Unit 1' : 'Unit 4';
+    }
+
+    function populateTopicDropdowns() {
+      const unitTerms = getUnitTerms();
+      const topics = [...new Set(unitTerms.map(t => t.topic))];
+
+      const fcSelect = document.getElementById('fc-topic-filter');
+      const glSelect = document.getElementById('gl-topic-filter');
+      const prevFc = fcSelect.value;
+      const prevGl = glSelect.value;
+
+      fcSelect.innerHTML = '<option value="all">All Topics</option>';
+      glSelect.innerHTML = '<option value="all">All Topics</option>';
+
+      topics.forEach(tp => {
+        const o1 = document.createElement('option');
+        o1.value = tp; o1.textContent = tp;
+        fcSelect.appendChild(o1);
+
+        const o2 = document.createElement('option');
+        o2.value = tp; o2.textContent = tp;
+        glSelect.appendChild(o2);
+      });
+
+      fcTopic = topics.includes(prevFc) ? prevFc : 'all';
+      fcSelect.value = fcTopic;
+      glSelect.value = topics.includes(prevGl) ? prevGl : 'all';
+
+      // Update Gap-Fill dropdown counts
+      const unitGf = getUnitGapFills();
+      const gfSelect = document.getElementById('gf-topic-filter');
+      gfSelect.options[0].textContent = `All Questions (${unitGf.length})`;
+
+      // Update Short-Answer dropdown counts
+      const unitSa = getUnitShortAnswers();
+      const stopCount = unitSa.filter(q => q.isStopCheck).length;
+      const saSelect = document.getElementById('sa-topic-filter');
+      saSelect.options[0].textContent = `All Questions (${unitSa.length})`;
+      saSelect.options[1].textContent = `Stop & Check / Knowledge Check Only (${stopCount})`;
+    }
+
+    function saveMastered() {
+      try {
+        localStorage.setItem('ftu_u1_4_mastered', JSON.stringify([...masteredIds]));
+      } catch (e) {}
+    }
+
+    function updateStats() {
+      const unitTerms = getUnitTerms();
+      const unitMastered = unitTerms.filter(t => masteredIds.has(t.id)).length;
+      document.getElementById('stat-mastered').textContent = unitMastered;
+      document.getElementById('stat-total').textContent = unitTerms.length;
+      const totalChecked = gfCorrect + gfWrong;
+      const pct = totalChecked > 0 ? Math.round((gfCorrect / totalChecked) * 100) : 0;
+      document.getElementById('stat-quiz-score').textContent = `${pct}%`;
+    }
+
+    // Unit switcher
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeUnit = btn.dataset.unit;
+        document.querySelectorAll('.unit-btn').forEach(b => {
+          const isCur = b.dataset.unit === activeUnit;
+          b.className = isCur
+            ? 'unit-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-indigo-600 text-white'
+            : 'unit-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        fcIndex = 0;
+        populateTopicDropdowns();
+        rebuildDeck();
+        startGapFillSet(document.getElementById('gf-topic-filter').value);
+        rebuildSaPool();
+        renderGlossary();
+        updateStats();
+      });
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isCurrent = b.dataset.tab === activeTab;
+          b.className = isCurrent
+            ? 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white'
+            : 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        });
+        document.getElementById('view-flashcards').classList.toggle('hidden', activeTab !== 'flashcards');
+        document.getElementById('view-gapfills').classList.toggle('hidden', activeTab !== 'gapfills');
+        document.getElementById('view-shortanswer').classList.toggle('hidden', activeTab !== 'shortanswer');
+        document.getElementById('view-glossary').classList.toggle('hidden', activeTab !== 'glossary');
+      });
+    });
+
+    // Flashcard logic
+    function rebuildDeck() {
+      fcDeck = getUnitTerms().filter(t => {
+        const topicOk = fcTopic === 'all' || t.topic === fcTopic;
+        const statusOk = !fcUnmasteredOnly || !masteredIds.has(t.id);
+        return topicOk && statusOk;
+      });
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('fc-card');
+      const emptyEl = document.getElementById('fc-empty');
+      fcFlipped = false;
+      cardEl.classList.remove('rotate-y-180');
+
+      if (fcDeck.length === 0) {
+        cardEl.parentElement.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        document.getElementById('fc-counter').textContent = '0 cards';
+        return;
+      }
+
+      cardEl.parentElement.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+
+      const item = fcDeck[fcIndex];
+      const isMastered = masteredIds.has(item.id);
+
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fc-front-unit').textContent = unitLabel(item.unit);
+      document.getElementById('fc-front-topic').textContent = item.topic;
+      document.getElementById('fc-back-topic').textContent = item.topic;
+
+      const statusBadge = document.getElementById('fc-front-status');
+      if (isMastered) {
+        statusBadge.textContent = 'Mastered ✓';
+        statusBadge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        statusBadge.textContent = 'Learning';
+        statusBadge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+      }
+
+      if (fcDefFirst) {
+        document.getElementById('fc-front-label').textContent = 'Definition / Clue';
+        document.getElementById('fc-front-text').textContent = item.def;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = '';
+      } else {
+        document.getElementById('fc-front-label').textContent = 'Key Term';
+        document.getElementById('fc-front-text').textContent = item.term;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = item.def;
+      }
+
+      document.getElementById('fc-back-example').textContent = `Example: ${item.example}`;
+      document.getElementById('fc-back-vi').textContent = item.vi;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    document.getElementById('fc-card').addEventListener('click', flipCard);
+    document.addEventListener('keydown', (e) => {
+      if (activeTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-mark-mastered').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.add(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      if (fcUnmasteredOnly) {
+        rebuildDeck();
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderCard();
+      }
+    });
+
+    document.getElementById('fc-mark-review').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.delete(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-topic-filter').addEventListener('change', (e) => {
+      fcTopic = e.target.value;
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-unmastered-toggle').addEventListener('click', (e) => {
+      fcUnmasteredOnly = !fcUnmasteredOnly;
+      e.target.textContent = `Unmastered Only: ${fcUnmasteredOnly ? 'On' : 'Off'}`;
+      e.target.className = fcUnmasteredOnly
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors';
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-direction-btn').addEventListener('click', (e) => {
+      fcDefFirst = !fcDefFirst;
+      e.target.textContent = fcDefFirst ? 'Front: Definition → Back: Term' : 'Front: Term → Back: Definition';
+      renderCard();
+    });
+
+    document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderCard();
+    });
+
+    // Gap-fill logic
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?;:'"()]/g, '');
+    }
+
+    function startGapFillSet(mode) {
+      let pool = [...getUnitGapFills()];
+      if (mode === 'exam15') {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        pool = pool.slice(0, Math.min(15, pool.length));
+      }
+      gfPool = pool;
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+      updateStats();
+    }
+
+    function renderGapFill() {
+      if (gfPool.length === 0) return;
+      const q = gfPool[gfIndex];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-unit-badge').textContent = unitLabel(q.unit);
+      document.getElementById('gf-topic-badge').textContent = q.topic;
+      document.getElementById('gf-progress').textContent = `Question ${gfIndex + 1} of ${gfPool.length}`;
+      document.getElementById('gf-sentence').textContent = q.sentence;
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+
+      const input = document.getElementById('gf-input');
+      input.value = '';
+      input.disabled = false;
+
+      document.getElementById('gf-hint-box').classList.add('hidden');
+      document.getElementById('gf-feedback').classList.add('hidden');
+      document.getElementById('gf-submit-btn').disabled = false;
+      document.getElementById('gf-prev-btn').disabled = gfIndex === 0;
+      document.getElementById('gf-next-btn').textContent = gfIndex === gfPool.length - 1 ? 'Finish Set →' : 'Next Question →';
+    }
+
+    document.getElementById('gf-hint-btn').addEventListener('click', () => {
+      const primary = gfPool[gfIndex].answers[0];
+      const masked = primary.split(' ').map(w => w[0] + ' ' + '_ '.repeat(Math.max(0, w.length - 1)).trim()).join('   ');
+      const box = document.getElementById('gf-hint-box');
+      box.textContent = `Hint (${primary.split(' ').length} word${primary.split(' ').length > 1 ? 's' : ''}): ${masked}`;
+      box.classList.remove('hidden');
+    });
+
+    document.getElementById('gf-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (gfCheckedCurrent) {
+        goNextGapFill();
+        return;
+      }
+      const userVal = normalize(document.getElementById('gf-input').value);
+      if (!userVal) return;
+
+      const q = gfPool[gfIndex];
+      const isRight = q.answers.some(ans => normalize(ans) === userVal);
+      gfCheckedCurrent = true;
+      document.getElementById('gf-input').disabled = true;
+      document.getElementById('gf-submit-btn').disabled = true;
+
+      const fb = document.getElementById('gf-feedback');
+      fb.classList.remove('hidden');
+      if (isRight) {
+        gfCorrect++;
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<div class="font-bold">Correct! ✓</div><div>Accepted key term: <span class="font-semibold">${q.answers[0]}</span></div>`;
+      } else {
+        gfWrong++;
+        if (!gfWrongItems.includes(q)) gfWrongItems.push(q);
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<div class="font-bold">Not quite ✗</div><div>Exact key term: <span class="font-semibold underline">${q.answers[0]}</span></div>`;
+      }
+
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+      updateStats();
+    });
+
+    function goNextGapFill() {
+      if (gfIndex < gfPool.length - 1) {
+        gfIndex++;
+        renderGapFill();
+      } else {
+        document.getElementById('gf-card').classList.add('hidden');
+        document.getElementById('gf-summary').classList.remove('hidden');
+        const total = gfCorrect + gfWrong;
+        const pct = total > 0 ? Math.round((gfCorrect / total) * 100) : 0;
+        document.getElementById('gf-summary-text').textContent = `You answered ${gfCorrect} out of ${total} checked questions correctly (${pct}%).`;
+        document.getElementById('gf-retry-wrong-btn').classList.toggle('hidden', gfWrongItems.length === 0);
+      }
+    }
+
+    document.getElementById('gf-next-btn').addEventListener('click', goNextGapFill);
+    document.getElementById('gf-prev-btn').addEventListener('click', () => {
+      if (gfIndex > 0) {
+        gfIndex--;
+        renderGapFill();
+      }
+    });
+
+    document.getElementById('gf-topic-filter').addEventListener('change', (e) => startGapFillSet(e.target.value));
+    document.getElementById('gf-reset-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-restart-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-retry-wrong-btn').addEventListener('click', () => {
+      if (gfWrongItems.length === 0) return;
+      gfPool = [...gfWrongItems];
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+    });
+
+    // Short-Answer logic
+    function countSentences(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/[.!?]+/).map(s => s.trim()).filter(Boolean).length;
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateSaCounter() {
+      const txt = document.getElementById('sa-textarea').value;
+      const sCount = countSentences(txt);
+      const wCount = countWords(txt);
+      document.getElementById('sa-length-counter').textContent = `${sCount} sentence${sCount === 1 ? '' : 's'} • ${wCount} word${wCount === 1 ? '' : 's'}`;
+    }
+
+    function rebuildSaPool() {
+      const unitSa = getUnitShortAnswers();
+      saPool = saFilter === 'stopcheck' ? unitSa.filter(q => q.isStopCheck) : [...unitSa];
+      saIndex = 0;
+      renderShortAnswer();
+    }
+
+    function renderShortAnswer() {
+      if (saPool.length === 0) return;
+      const item = saPool[saIndex];
+      const unitSa = getUnitShortAnswers();
+      const unitPracticed = unitSa.filter(q => saChecked.has(q.id)).length;
+
+      document.getElementById('sa-unit-badge').textContent = unitLabel(item.unit);
+      document.getElementById('sa-topic-badge').textContent = item.topic;
+      document.getElementById('sa-source-badge').textContent = item.source;
+      document.getElementById('sa-progress').textContent = `Question ${saIndex + 1} of ${saPool.length}`;
+      document.getElementById('sa-question').textContent = item.question;
+      document.getElementById('sa-practiced-count').textContent = unitPracticed;
+      document.getElementById('sa-total-count').textContent = unitSa.length;
+
+      const ta = document.getElementById('sa-textarea');
+      ta.value = saDrafts[item.id] || '';
+      updateSaCounter();
+
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+      document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      document.getElementById('sa-prev-btn').disabled = saIndex === 0;
+      document.getElementById('sa-next-btn').disabled = saIndex === saPool.length - 1;
+    }
+
+    document.getElementById('sa-textarea').addEventListener('input', (e) => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = e.target.value;
+      updateSaCounter();
+    });
+
+    document.getElementById('sa-clear-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = '';
+      document.getElementById('sa-textarea').value = '';
+      updateSaCounter();
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+    });
+
+    document.getElementById('sa-submit-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const raw = document.getElementById('sa-textarea').value.trim();
+      const fbEl = document.getElementById('sa-feedback');
+      const tipEl = document.getElementById('sa-revision-tip');
+
+      if (!raw) {
+        fbEl.classList.remove('hidden');
+        document.getElementById('sa-score-badge').textContent = 'Write an answer first';
+        document.getElementById('sa-score-badge').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800';
+        document.getElementById('sa-length-feedback').textContent = 'Try drafting your own 4–6 sentence answer in the box above before checking feedback and the model answer.';
+        document.getElementById('sa-concepts-list').innerHTML = '';
+        tipEl.textContent = 'Tip: Start with a direct topic sentence answering the question, then add 2–3 supporting points using key terms and a brief example if relevant.';
+        return;
+      }
+
+      saChecked.add(item.id);
+      try { localStorage.setItem('ftu_u1_4_sa_checked', JSON.stringify([...saChecked])); } catch (e) {}
+      const unitSa = getUnitShortAnswers();
+      document.getElementById('sa-practiced-count').textContent = unitSa.filter(q => saChecked.has(q.id)).length;
+
+      const lower = raw.toLowerCase();
+      const sCount = countSentences(raw);
+      const wCount = countWords(raw);
+
+      let matched = 0;
+      const missingLabels = [];
+      const chipsHtml = item.concepts.map(c => {
+        const hit = c.keywords.some(kw => lower.includes(kw));
+        if (hit) matched++;
+        else missingLabels.push(c.label);
+        return hit
+          ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">✓ ${c.label}</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">✗ Missing: ${c.label}</span>`;
+      }).join('');
+
+      document.getElementById('sa-concepts-list').innerHTML = chipsHtml;
+
+      const scoreBadge = document.getElementById('sa-score-badge');
+      scoreBadge.textContent = `${matched}/${item.concepts.length} Key Ideas`;
+      scoreBadge.className = matched === item.concepts.length
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800';
+
+      let lenMsg = '';
+      if (sCount < 4) {
+        lenMsg = `Your answer currently has ${sCount} sentence(s) (${wCount} words) — shorter than the FTU 4–6 sentence target. Expand with explanation or an example from the slides.`;
+      } else if (sCount > 6) {
+        lenMsg = `Your answer has ${sCount} sentences (${wCount} words) — slightly over the 4–6 sentence target. Try tightening repetitive phrases so it stays crisp.`;
+      } else {
+        lenMsg = `Great length! Your answer has ${sCount} sentences (${wCount} words), right inside the 4–6 sentence FTU target.`;
+      }
+      document.getElementById('sa-length-feedback').textContent = lenMsg;
+
+      if (missingLabels.length > 0) {
+        tipEl.textContent = `Suggested revision: Try adding these missing idea(s) to make your answer complete — ${missingLabels.join('; ')}. Then compare with the model answer below.`;
+      } else if (sCount < 4) {
+        tipEl.textContent = 'Suggested revision: You hit the key concepts! Develop your points into 4–6 full sentences by adding a brief example or linking back to the business impact.';
+      } else {
+        tipEl.textContent = 'Strong draft! Compare your phrasing and key-term precision with the model answer below to polish your final exam response.';
+      }
+
+      fbEl.classList.remove('hidden');
+    });
+
+    document.getElementById('sa-show-model-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const box = document.getElementById('sa-model-box');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('sa-model-text').textContent = item.model;
+        const mSent = countSentences(item.model);
+        const mWords = countWords(item.model);
+        document.getElementById('sa-model-meta').textContent = `${mSent} sentences • ${mWords} words`;
+        box.classList.remove('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Hide Model Answer';
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      }
+    });
+
+    document.getElementById('sa-prev-btn').addEventListener('click', () => {
+      if (saIndex > 0) { saIndex--; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-next-btn').addEventListener('click', () => {
+      if (saIndex < saPool.length - 1) { saIndex++; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-topic-filter').addEventListener('change', (e) => {
+      saFilter = e.target.value;
+      rebuildSaPool();
+    });
+
+    // Glossary logic
+    function renderGlossary() {
+      const q = document.getElementById('gl-search').value.toLowerCase().trim();
+      const tp = document.getElementById('gl-topic-filter').value;
+      const listEl = document.getElementById('gl-list');
+      const filtered = getUnitTerms().filter(t => {
+        const tpOk = tp === 'all' || t.topic === tp;
+        const qOk = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q) || t.vi.toLowerCase().includes(q);
+        return tpOk && qOk;
+      });
+      listEl.innerHTML = filtered.map(t => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">${t.term}</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t.topic}</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${t.def}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span class="italic truncate max-w-[70%]">Ex: ${t.example}</span>
+            <span class="font-medium text-indigo-700">${t.vi}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('gl-search').addEventListener('input', renderGlossary);
+    document.getElementById('gl-topic-filter').addEventListener('change', renderGlossary);
+
+    // Init
+    populateTopicDropdowns();
+    updateStats();
+    rebuildDeck();
+    startGapFillSet('all');
+    rebuildSaPool();
+    renderGlossary();
+  </script>
+</body>
+</html>
